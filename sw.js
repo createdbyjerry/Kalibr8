@@ -1,11 +1,10 @@
 // Service worker: caches the whole app on first load so it runs with no network.
-const CACHE = 'kalibr8-v4';
+const CACHE = 'kalibr8-v5';
 const ASSETS = [
-  './', './index.html', './manifest.webmanifest', './css/app.css',
-  './js/app.bundle.js', './js/main.js', './js/store.js', './js/geo.js', './js/map.js', './js/feed.js', './js/sim.js', './js/ui.js',
-  './js/views/drones.js', './js/views/flights.js', './js/views/flight-hud.js', './js/views/review.js',
-  './js/views/annotate.js', './js/views/reports.js', './js/views/settings.js',
-  './assets/k8-mark.svg', './assets/k8-icon.svg', './assets/icon-192.png', './assets/icon-512.png',
+  './', './index.html', './manifest.webmanifest',
+  './assets/css/tokens.css', './assets/css/base.css', './assets/css/components.css', './assets/css/app.css',
+  './assets/js/app.bundle.js',
+  './assets/images/k8-mark.svg', './assets/images/k8-icon.svg', './assets/images/icon-192.png', './assets/images/icon-512.png',
 ];
 
 self.addEventListener('install', (e) => {

@@ -1,13 +1,22 @@
 {
   "name": "kalibr8",
   "version": "1.0.0",
-  "description": "Kalibr8 (K8) — offline UAV damage survey prototype",
+  "private": true,
+  "description": "Offline-first web app prototype for disaster-relief drone pilots: plan a UAV damage survey, review AI-flagged damage and queue reports.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Jerry Borunda (https://www.createdbyjerry.com)",
+  "repository": "github:createdbyjerry/kalibr8",
+  "homepage": "https://createdbyjerry.github.io/kalibr8/",
+  "engines": { "node": ">=22" },
   "scripts": {
-    "build": "esbuild js/main.js --bundle --format=iife --target=safari15 --outfile=js/app.bundle.js",
-    "serve": "python3 -m http.server 8080"
+    "start": "npx --yes http-server . -p 8080 -c-1",
+    "tokens:build": "node scripts/build-tokens.mjs",
+    "tokens:check": "node scripts/build-tokens.mjs --check",
+    "tokens:watch": "node scripts/build-tokens.mjs --watch",
+    "build": "esbuild assets/js/main.js --bundle --format=iife --target=safari15 --outfile=assets/js/app.bundle.js"
   },
   "devDependencies": {
-    "esbuild": "^0.24.2"
-  },
-  "private": true
+    "esbuild": "0.24.2"
+  }
 }

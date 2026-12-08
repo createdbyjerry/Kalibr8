@@ -1,86 +1,119 @@
-<img src="assets/k8-icon.svg" alt="Kalibr8 (K8)" width="72">
+# Kalibr8 (K8)
 
-# Kalibr8 (K8) — offline UAV damage survey
+An offline-first web app prototype for disaster-relief drone pilots: plan a UAV damage survey, review AI-flagged damage and queue reports, all with no internet after a hurricane.
 
-Kalibr8 (K8) is a responsive web-app prototype for a disaster-relief sUAS pilot working **with no internet** after a hurricane. It runs entirely in the browser on whatever device the pilot carries (laptop, tablet or phone): connect the drone over a direct link, plan an autonomous survey, review AI-flagged damage, and generate reports for the regulatory reviewer that are queued until a connection returns.
+[![CI](https://github.com/createdbyjerry/kalibr8/actions/workflows/ci.yml/badge.svg)](https://github.com/createdbyjerry/kalibr8/actions/workflows/ci.yml)
+[![Pages](https://github.com/createdbyjerry/kalibr8/actions/workflows/pages.yml/badge.svg)](https://createdbyjerry.github.io/kalibr8/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Kalibr8 revisits **Slingshot Edge**, a 2020 MVP companion app that generated FEMA damage reports. The visual design starts from the Slingshot Edge Figma file (dark Material theme, 64 px app rail, 514 px side drawer, flight-log table rows, status/battery/signal chips, annotation popover, picture-in-picture feed) and adds offline-first behaviour and a matching Android design.
+![Kalibr8 (K8) screenshot](docs/screenshot.png)
 
-## User journey
+**Live demo:** https://createdbyjerry.github.io/kalibr8/
+**Design system:** https://createdbyjerry.github.io/kalibr8/design-system/
 
-| Step | Where | What happens |
-|---|---|---|
-| 1. Connect drone | Rail → drone icon | Pick a link (controller USB-C, drone Wi-Fi, Bluetooth LE), scan, connect. Battery / signal / GPS / storage shown. |
-| 2. Plan flight | Rail → list icon → **New flight** | 3-step wizard: select sUAS → draw survey polygon on the map + altitude/speed/overlap (live estimates for area, time, photos, GSD, battery swaps) → pre-flight checklist. |
-| 3. Fly | Flight Log → **Start flight** | Autonomous lawnmower mission with live telemetry, flown path, camera footprint, PiP feed, Hold / Return home, battery-swap-and-resume, and **Annotate** (tap the map to drop notes). Onboard "AI" flags structures as they're imaged. |
-| 4. Review damage | Rail → pin icon | Counts and estimated loss by FEMA PDA category (Destroyed / Major / Minor / Affected). Verify or re-categorize each structure, add notes, override cost, attach a ground photo, bulk-accept ≥90% confidence. Annotations tab mirrors the Figma annotations log. |
-| 5. Report | Rail → chart icon | Generate a FEMA PDA summary, State EOC sitrep or County IDA. Preview → PDF/Print, CSV, GeoJSON, Share with AirDrop or Quick Share (works without internet), or **Send** — offline sends are queued and delivered automatically when the device is back online. |
+## Features
+- **Works with no connection.** A service worker caches the app on the first visit. Install it to the home screen (Safari: Share → Add to Home Screen; Chrome: Install app) and it runs in airplane mode. Data stays on the device in `localStorage`. You can also double-click `index.html` and it runs straight from disk.
+- **The whole survey journey.** Connect the drone over a direct link (controller USB-C, drone Wi-Fi or Bluetooth LE), then plan with a 3-step wizard: draw the survey polygon, set altitude, speed and overlap with live estimates for area, time, photos and battery swaps, and finish the pre-flight checklist.
+- **Simulated autonomous flight.** Live telemetry, flown path, camera footprint, a picture-in-picture feed, Hold and Return home, battery-swap-and-resume, and Annotate to drop notes on the map. Onboard "AI" flags structures as they are imaged.
+- **Damage review by FEMA PDA category.** Counts and estimated loss for Destroyed, Major, Minor and Affected. Verify or re-categorise each structure, add notes, override cost, attach a ground photo, or bulk-accept detections at 90% confidence or more.
+- **Reports that wait for a signal.** Generate a FEMA PDA summary, a State EOC sitrep or a County IDA. Preview, print to PDF, export CSV or GeoJSON, share over AirDrop or Quick Share, or Send: offline sends queue in an outbox and deliver when the device is back online.
+- **Try it in a minute.** Settings → **Load sample survey** jumps to steps 4 and 5. Settings → **Network mode** forces offline or online to demo the outbox without touching Wi-Fi.
 
-Want to skip to steps 4–5? **Settings → Load sample survey**, or "Load sample completed survey" in an empty Flight Log.
+The drone link, the basemap (Miami street names on a generated grid), the imagery, the AI detections and the damage costs are all simulated. `assets/js/sim.js` is the only file a real hardware link would replace; the UI uses its small API (`scan`, `connect`, `start`, `pause`, `resume`, `stop`, `onTick`).
 
-## Run it
+## Quick start
+    git clone https://github.com/createdbyjerry/kalibr8.git
+    cd kalibr8
+    npm start        # http://localhost:8080
 
-**Quickest:** double-click `index.html`. Everything works from the file, except the offline install (that part needs a web address — see below).
+Open `/` for the prototype and `/design-system/` for the design system. The prototype also runs from `file://`; the design system needs the server because it fetches `tokens/tokens.json`.
 
-Or serve the folder:
+The source is ES modules in `assets/js/`. `index.html` loads one bundled file, `assets/js/app.bundle.js`, so the app still opens straight from disk, where browsers block ES modules. After changing anything in `assets/js/`, run `npm install` once, then `npm run build`, and commit the bundle with your change. Bump `CACHE` in `sw.js` too, so installed copies pick up the update.
 
-```bash
-python3 -m http.server 8080      # then open http://localhost:8080
-```
+**Why the bundle is committed.** GitHub Pages serves the repo exactly as it is, so the deploy workflow stays identical to every other repo and needs no `npm install`. The bundle is checked instead: CI runs `npm ci` and `npm run build` and fails if `assets/js/app.bundle.js` differs from what's committed, the same way `tokens:check` guards `tokens.css`. esbuild 0.24.2 is pinned exactly, so the output is byte-identical on every machine.
 
-### Editing the code
+## Design tokens
+Edit `tokens/tokens.json`, run `npm run tokens:build`, commit both files.
+CI fails if `tokens.css` is stale. `npm run tokens:watch` rebuilds on every save.
 
-Source lives in `js/` as ES modules. `index.html` loads the single bundled file `js/app.bundle.js` so the app also runs when opened straight from disk. After changing anything in `js/`, rebuild the bundle:
+294 tokens in ten groups: palette (`c-`), semantic colours (`color-`), map scene (`scene-`), typography (`font-`, `fs-`, `lh-`, `ls-`), spacing (`space-`), radius (`radius-`), shadow (`shadow-`), layout (`z-`, `bp-`, `size-`), motion (`motion-`) and Android reference sizes (`size-android-`) for the native app. `fs-N`, `lh-N`, `ls-N`, `space-N` and `size-N` are N pixels, so the values match the Figma file exactly. Two media blocks give phones a full-width drawer below 600px and set every motion token to `0s` for `prefers-reduced-motion`.
 
-```bash
-npm install        # once
-npm run build
-```
-
-### Deploy to GitHub Pages
-
-1. Push this folder to a repo.
-2. **Settings → Pages → Build and deployment → Deploy from a branch**, branch `main`, folder `/ (root)`.
-3. Open the Pages URL on the pilot's device.
-
-### Use it offline
-
-1. Open the URL once while online (you'll see "Saved for offline use").
-2. Install it: Safari → Share → **Add to Home Screen**, or Chrome → **Install app** on Android and desktop.
-3. Launch from the home screen in airplane mode — everything (map, planning, review, reports) works. Data is stored on the device (`localStorage`).
-
-**Settings → Network mode** lets you force offline/online to demo the outbox without touching Wi-Fi.
+The map, the severity colours and the printed report can't use CSS variables directly, so `assets/js/tokens.js` reads tokens at runtime with `token(name, fallback)`. The report's `color-doc-*` values are written into the standalone HTML export, so it stays self-contained.
 
 ## Project structure
-
 ```
-index.html              app shell (loads js/app.bundle.js)
-package.json            `npm run build` bundles js/ into js/app.bundle.js
-css/app.css             styles (Figma tokens at the top)
-sw.js                   service worker — caches the app for offline use
-manifest.webmanifest    install-to-home-screen metadata
-assets/                 Kalibr8 logo (k8-mark.svg, k8-icon.svg) + app icons
-js/
-  main.js               boot, navigation, map layers, network/outbox status
-  store.js              state + persistence, sample data, cost totals
-  geo.js                offline basemap generator, survey-grid math, coordinates
-  map.js                SVG map with pan / pinch / zoom, markers, polygon editing
-  feed.js               procedural aerial imagery (live feed + thumbnails)
-  sim.js                drone link + mission simulator  ← replace for real hardware
-  ui.js                 DOM helpers, icons, chips, modal, toast
-  views/                drones, flights (log + wizard), flight-hud, review, annotate, reports, settings
+kalibr8/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml                CI: tokens:check, then rebuilds the bundle and fails if it is stale
+│       └── pages.yml             Deploys main to GitHub Pages
+├── assets/
+│   ├── css/
+│   │   ├── tokens.css            Generated from tokens/tokens.json. Don't edit
+│   │   ├── base.css              Reset, page defaults, utilities, focus and reduced motion
+│   │   ├── components.css        Component library, shared by the prototype and the design system
+│   │   ├── app.css               Prototype layout: rail, drawer, map, HUD, review, reports
+│   │   └── design-system.css     Design system page layout
+│   ├── images/
+│   │   ├── icon-192.png          Install icon
+│   │   ├── icon-512.png          Install icon
+│   │   ├── k8-icon.svg           App icon and favicon
+│   │   └── k8-mark.svg           K8 monogram for the rail
+│   └── js/
+│       ├── main.js               Prototype entry: boot, navigation, map layers, network and outbox status
+│       ├── app.bundle.js         Built from main.js by npm run build. Committed, checked by CI
+│       ├── store.js              State and persistence, sample data, cost totals
+│       ├── geo.js                Offline basemap generator, survey-grid math, coordinates
+│       ├── map.js                SVG map with pan, pinch and zoom, markers, polygon editing
+│       ├── feed.js               Procedural aerial imagery (live feed and thumbnails)
+│       ├── sim.js                Drone link and mission simulator: replace for real hardware
+│       ├── tokens.js             Reads design tokens at runtime for SVG, canvas and the report
+│       ├── ui.js                 DOM helpers, icons, chips, modal, toast
+│       ├── design-system.js      Design system entry: renders tokens from tokens/tokens.json
+│       └── views/
+│           ├── annotate.js       Map annotations
+│           ├── drones.js         Step 1: connect a drone
+│           ├── flight-hud.js     Live flight HUD and camera feed
+│           ├── flights.js        Step 2: flight log and the new-flight wizard
+│           ├── reports.js        Step 5: reports, exports and the outbox
+│           ├── review.js         Step 4: damage review
+│           └── settings.js       Settings dialog
+├── design-system/
+│   └── index.html                The design system
+├── docs/
+│   ├── og-image.png              Link preview, 1200×630
+│   └── screenshot.png            README screenshot, 1600×900
+├── scripts/
+│   └── build-tokens.mjs          Token compiler (--check, --watch), zero dependencies
+├── tokens/
+│   └── tokens.json               Design tokens: the single source of truth
+├── .editorconfig
+├── .gitignore
+├── .nojekyll
+├── .nvmrc
+├── CHANGELOG.md
+├── LICENSE
+├── README.md
+├── index.html                    The prototype
+├── manifest.webmanifest          Install-to-home-screen metadata
+├── package-lock.json             Pins esbuild for npm ci
+├── package.json
+└── sw.js                         Service worker: caches the app for offline use
 ```
 
-## What's simulated (prototype boundaries)
+## Deploy
+Pushing to `main` deploys to GitHub Pages through `.github/workflows/pages.yml`.
 
-- **Drone link & flight** — `js/sim.js`. Mobile Safari has no Web Bluetooth / WebUSB / WebSerial (and support varies on Android), so a production build would either wrap this app in a native shell (e.g. Capacitor + the vendor SDK or MAVLink) or talk to a bridge on the controller over a local WebSocket. Only `sim.js` needs replacing; the UI uses its small API (`scan`, `connect`, `start`, `pause`, `resume`, `stop`, `onTick`).
-- **Basemap** — a generated street grid (styled after the Figma map, Miami street names). Swap in offline vector tiles (e.g. PMTiles + MapLibre) for real areas.
-- **Imagery and AI detections** — procedurally drawn and deterministic. Replace with frames/images from the drone and a real on-device model.
-- **Damage costs** — assessed value × category factor (editable in Settings). Placeholder values, clearly labeled as preliminary in the report.
-- **Report delivery** — simulated unless you set **Settings → Report endpoint**; queued reports are then POSTed as JSON.
+## Tech stack
+Plain HTML, CSS and JavaScript (ES modules, no framework). [esbuild](https://esbuild.github.io/) 0.24.2, the only dev dependency, bundles the modules into one file. A service worker and a web app manifest make it installable and offline-first. The map is inline SVG; the camera feed and thumbnails are drawn on canvas. Node 24 (see `.nvmrc`) only to build tokens and the bundle and to run the local server. Nothing loads from the network at runtime: the type is Inter when installed and the system UI font otherwise.
 
-## Customizing
+A production build would wrap the app in a native shell (for example Capacitor with the vendor SDK or MAVLink) or talk to a bridge on the controller over a local WebSocket, because mobile Safari has no Web Bluetooth, WebUSB or WebSerial. Swap the generated basemap for offline vector tiles (for example PMTiles with MapLibre) for real areas.
 
-- Logo: `assets/k8-mark.svg` (rail mark) and `assets/k8-icon.svg` (app icon, also rendered to `icon-192.png` / `icon-512.png`). The report header embeds the same mark in `js/views/reports.js`.
-- Colors / type: CSS variables at the top of `css/app.css`. The design uses Inter; it falls back to the system font so nothing loads from the network — drop an Inter `.woff2` into `assets/` and add an `@font-face` if you want an exact match.
-- When you change any file, run `npm run build` and bump `CACHE` in `sw.js` so installed copies pick up the update.
+## Credits
+- Visual design starts from the Slingshot Edge Figma file (2020 MVP companion app for FEMA damage reports): dark Material theme, 64px app rail, 514px side drawer.
+- [esbuild](https://esbuild.github.io/) (MIT) for bundling.
+- Icon geometry follows [Material Symbols](https://fonts.google.com/icons) (Apache 2.0).
+- Street names, structures, imagery, detections and costs are simulated.
+
+## License
+Code: [MIT](LICENSE). Art, 3D models and images: © Jerry Borunda, all rights reserved.

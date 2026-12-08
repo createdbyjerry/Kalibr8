@@ -1,0 +1,336 @@
+/* GENERATED from tokens/tokens.json - do not edit */
+
+:root {
+  /* Palette (raw values) */
+  --c-white: #ffffff; /* White */
+  --c-white-rgb: 255, 255, 255; /* White as RGB channels, for rgba() */
+  --c-black: #000000; /* Black */
+  --c-black-rgb: 0, 0, 0; /* Black as RGB channels, for rgba() */
+  --c-grey-11: #111111; /* Neutral #111111 */
+  --c-grey-1c: #1c1c1c; /* Neutral #1c1c1c */
+  --c-grey-21: #212121; /* Neutral #212121 */
+  --c-grey-22: #222222; /* Neutral #222222 */
+  --c-grey-26: #262626; /* Neutral #262626 */
+  --c-grey-2a: #2a2a2a; /* Neutral #2a2a2a */
+  --c-grey-2c: #2c2c2c; /* Neutral #2c2c2c */
+  --c-grey-30: #303030; /* Neutral #303030 */
+  --c-grey-33: #333333; /* Neutral #333333 */
+  --c-grey-34: #343434; /* Neutral #343434 */
+  --c-grey-36: #363636; /* Neutral #363636 */
+  --c-grey-3a: #3a3a3a; /* Neutral #3a3a3a */
+  --c-grey-3d: #3d3d3d; /* Neutral #3d3d3d */
+  --c-grey-3f: #3f3f3f; /* Neutral #3f3f3f */
+  --c-grey-42: #424242; /* Neutral #424242 */
+  --c-grey-44: #444444; /* Neutral #444444 */
+  --c-grey-4a: #4a4a4a; /* Neutral #4a4a4a */
+  --c-grey-55: #555555; /* Neutral #555555 */
+  --c-grey-5a: #5a5a5a; /* Neutral #5a5a5a */
+  --c-grey-61: #616161; /* Neutral #616161 */
+  --c-grey-9e: #9e9e9e; /* Neutral #9e9e9e */
+  --c-grey-aa: #aaaaaa; /* Neutral #aaaaaa */
+  --c-grey-bd: #bdbdbd; /* Neutral #bdbdbd */
+  --c-grey-cf: #cfcfcf; /* Neutral #cfcfcf */
+  --c-grey-e9: #e9e9e9; /* Neutral #e9e9e9 */
+  --c-grey-21-rgb: 33, 33, 33; /* Neutral #212121 as RGB channels */
+  --c-moss-950: #2a302a; /* Park green on the basemap */
+  --c-blue-300: #65a3ff; /* Figma primary light */
+  --c-blue-300-rgb: 101, 163, 255; /* Blue 300 as RGB channels */
+  --c-blue-500: #3f8cff; /* Figma primary */
+  --c-blue-500-rgb: 63, 140, 255; /* Blue 500 as RGB channels */
+  --c-blue-600: #2f74db; /* Primary, pressed */
+  --c-blue-700: #1f5fbf; /* Survey outline on printed maps */
+  --c-green-100: #b9f6bc; /* Success text on dark */
+  --c-green-500: #4caf50; /* Material green 500 */
+  --c-green-500-rgb: 76, 175, 80; /* Green 500 as RGB channels */
+  --c-orange-100: #ffd699; /* Warning text on dark */
+  --c-orange-200: #ffcc80; /* Material orange 200 */
+  --c-orange-500: #ff9800; /* Material orange 500 */
+  --c-orange-500-rgb: 255, 152, 0; /* Orange 500 as RGB channels */
+  --c-red-500: #e5484d; /* Error and destroyed */
+  --c-red-900: #6b2a2c; /* Error chip background */
+  --c-yellow-500: #f5d90a; /* Minor damage */
+  --c-ink-900: #1d1d1f; /* Printed report text */
+  --c-paper-50: #f5f5f7; /* Printed report panels */
+  --c-paper-100: #f4f4f2; /* Printed map ground */
+  --c-paper-200: #f0f0f0; /* Printed table header */
+  --c-paper-300: #e6e6e6; /* Printed table rule */
+  --c-paper-400: #dddddd; /* Printed rule */
+  --c-paper-500: #d9d9d9; /* Printed roads */
+  --c-paper-600: #bbbbbb; /* Printed muted text on dark */
+  --c-paper-700: #666666; /* Printed muted text */
+  --c-paper-800: #444444; /* Printed secondary text */
+
+  /* Semantic colors (use these in components) */
+  --color-primary: var(--c-blue-500); /* Actions, selection, survey plan */
+  --color-primary-light: var(--c-blue-300); /* Links and text-button labels */
+  --color-primary-pressed: var(--c-blue-600);
+  --color-on-primary: var(--c-white);
+  --color-background: var(--c-grey-21); /* App background, rail, inputs */
+  --color-surface: var(--c-grey-30); /* Drawer and dialog footer (Figma paper) */
+  --color-surface-raised: var(--c-grey-42); /* Dialogs, popovers, active segment (Figma default) */
+  --color-surface-sunken: var(--c-grey-1c); /* Pick lists */
+  --color-surface-selected: var(--c-grey-2a); /* Selected tile */
+  --color-row: var(--c-grey-3a); /* Table rows and cards */
+  --color-cell: var(--c-grey-34); /* Key-value cells */
+  --color-text: var(--c-white);
+  --color-text-strong: rgba(var(--c-white-rgb), .9);
+  --color-text-muted: rgba(var(--c-white-rgb), .7); /* Secondary text */
+  --color-text-faint: rgba(var(--c-white-rgb), .35); /* Offline chip text */
+  --color-text-disabled: rgba(var(--c-white-rgb), .3);
+  --color-icon: var(--c-grey-cf); /* Rail icons */
+  --color-select-arrow: var(--c-grey-aa);
+  --color-divider: rgba(var(--c-white-rgb), .12);
+  --color-divider-strong: var(--c-grey-33);
+  --color-border: var(--c-grey-4a); /* Inputs and segmented buttons */
+  --color-border-dashed: var(--c-grey-55);
+  --color-outline: var(--c-grey-9e); /* Checkbox outline, hints (Figma grey 500) */
+  --color-rail-border: var(--c-black);
+  --color-drawer-border: var(--c-grey-22);
+  --color-hover: rgba(var(--c-white-rgb), .06);
+  --color-hover-strong: rgba(var(--c-white-rgb), .08);
+  --color-pressed-dark: var(--c-grey-11);
+  --color-disabled: var(--c-grey-3d); /* Disabled button */
+  --color-track: var(--c-grey-44); /* Progress tracks */
+  --color-track-on-chip: rgba(var(--c-white-rgb), .2); /* Battery track */
+  --color-track-bars: rgba(var(--c-white-rgb), .25); /* Signal bars track */
+  --color-control-off: var(--c-grey-55); /* Switch off, empty thumbnails */
+  --color-chip: var(--c-grey-61); /* Chips, PiP frame (Figma grey 700) */
+  --color-chip-status: var(--c-grey-5a);
+  --color-chip-off: var(--c-grey-4a);
+  --color-chip-error: var(--c-red-900);
+  --color-chip-close: rgba(var(--c-black-rgb), .25);
+  --color-success: var(--c-green-500);
+  --color-success-bg: rgba(var(--c-green-500-rgb), .16);
+  --color-success-text: var(--c-green-100);
+  --color-warning: var(--c-orange-500);
+  --color-warning-bg: rgba(var(--c-orange-500-rgb), .12);
+  --color-warning-bg-strong: rgba(var(--c-orange-500-rgb), .16);
+  --color-warning-text: var(--c-orange-100);
+  --color-warning-note: var(--c-orange-200);
+  --color-error: var(--c-red-500);
+  --color-selected-subtle: rgba(var(--c-blue-500-rgb), .08); /* Connected drone row */
+  --color-selected: rgba(var(--c-blue-500-rgb), .14); /* Selected segment */
+  --color-selected-strong: rgba(var(--c-blue-500-rgb), .16); /* Selected pick */
+  --color-overlay: rgba(var(--c-grey-21-rgb), .92); /* Floating map controls */
+  --color-overlay-strong: rgba(var(--c-grey-21-rgb), .95); /* Flight HUD */
+  --color-scrim: rgba(var(--c-black-rgb), .6); /* Modal backdrop, image captions */
+  --color-caption: rgba(var(--c-black-rgb), .55); /* Live feed caption */
+  --color-toast: var(--c-grey-11);
+  --color-feed: var(--c-grey-11); /* Live feed canvas */
+  --color-preview: var(--c-grey-e9); /* Report preview backdrop */
+  --color-paper: var(--c-white); /* Report page and drone photos */
+  --color-severity-destroyed: var(--c-red-500); /* FEMA PDA: destroyed */
+  --color-severity-major: var(--c-orange-500); /* FEMA PDA: major */
+  --color-severity-minor: var(--c-yellow-500); /* FEMA PDA: minor */
+  --color-severity-affected: var(--c-blue-300); /* FEMA PDA: affected */
+  --color-severity-none: var(--c-grey-9e); /* No visible damage */
+  --color-doc-text: var(--c-ink-900); /* Printed report */
+  --color-doc-bg: var(--c-white);
+  --color-doc-muted: var(--c-paper-700);
+  --color-doc-secondary: var(--c-paper-800);
+  --color-doc-muted-inverse: var(--c-paper-600);
+  --color-doc-rule: var(--c-paper-400);
+  --color-doc-rule-light: var(--c-paper-300);
+  --color-doc-panel: var(--c-paper-50);
+  --color-doc-table-head: var(--c-paper-200);
+  --color-doc-map: var(--c-paper-100);
+  --color-doc-road: var(--c-paper-500);
+  --color-doc-building: var(--c-grey-bd);
+  --color-doc-plan: var(--c-blue-700);
+  --color-doc-legend: var(--c-grey-33); /* Printed map legend */
+  --color-doc-logo: var(--c-grey-11);
+
+  /* Map scene (the offline basemap and survey overlays) */
+  --scene-ground: var(--c-grey-26); /* Basemap background */
+  --scene-block: var(--c-grey-2c); /* City blocks */
+  --scene-park: var(--c-moss-950); /* Parks */
+  --scene-road: var(--c-grey-3d); /* Streets */
+  --scene-railway: var(--c-grey-33); /* Rail lines */
+  --scene-building: var(--c-grey-36); /* Building footprints */
+  --scene-building-edge: var(--c-grey-3f);
+  --scene-label: var(--c-grey-bd); /* Street names */
+  --scene-plan-fill: rgba(var(--c-blue-500-rgb), .1); /* Survey polygon fill */
+  --scene-drone-halo: rgba(var(--c-blue-500-rgb), .18);
+  --scene-footprint-fill: rgba(var(--c-blue-300-rgb), .14); /* Camera footprint */
+  --scene-footprint-stroke: rgba(var(--c-blue-300-rgb), .6);
+  --scene-marker: var(--c-white); /* Marker outlines and annotation pins */
+  --scene-home: var(--c-grey-21); /* Home point fill */
+
+  /* Typography (fs-N, lh-N and ls-N are N pixels) */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; /* Inter when installed, otherwise the system UI font: nothing loads from the network */
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* Design system code samples */
+  --fs-9: 9px;
+  --fs-9-5: 9.5px;
+  --fs-10: 10px;
+  --fs-10-5: 10.5px;
+  --fs-11: 11px;
+  --fs-11-5: 11.5px;
+  --fs-12: 12px;
+  --fs-12-5: 12.5px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-15: 15px;
+  --fs-16: 16px;
+  --fs-22: 22px;
+  --fs-28: 28px;
+  --fs-36: 36px;
+  --lh-16: 16px;
+  --lh-17: 17px;
+  --lh-18: 18px;
+  --lh-20: 20px;
+  --lh-24: 24px;
+  --lh-26: 26px;
+  --lh-28: 28px;
+  --ls-0-15: .15px;
+  --ls-0-3: .3px;
+  --ls-0-4: .4px;
+  --ls-0-5: .5px;
+  --ls-0-6: .6px;
+  --ls-0-8: .8px;
+
+  /* Spacing (space-N is N pixels) */
+  --space-1-5: 1.5px;
+  --space-2: 2px;
+  --space-3: 3px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-11: 11px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-18: 18px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-148: 148px;
+
+  /* Radius */
+  --radius-2: 2px;
+  --radius-3: 3px;
+  --radius-4: 4px; /* Default corner (Figma) */
+  --radius-6: 6px;
+  --radius-11: 11px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-18: 18px;
+  --radius-22: 22px;
+  --radius-round: 50%; /* Circles: dots, markers, round buttons */
+
+  /* Shadow */
+  --shadow-float: 0 2px 8px rgba(var(--c-black-rgb), .35); /* Floating map controls */
+  --shadow-drawer: 4px 0 12px rgba(var(--c-black-rgb), .25);
+  --shadow-popover: 0 6px 20px rgba(var(--c-black-rgb), .5); /* Annotation popover, toast */
+  --shadow-hud: 0 4px 16px rgba(var(--c-black-rgb), .45);
+  --shadow-bar: 0 4px 16px rgba(var(--c-black-rgb), .5); /* Draw toolbar */
+  --shadow-paper: 0 2px 12px rgba(var(--c-black-rgb), .25); /* Report page */
+  --shadow-dialog: 0 12px 40px rgba(var(--c-black-rgb), .6);
+  --shadow-marker: 0 1px 2px rgba(var(--c-black-rgb), .6); /* Used inside drop-shadow() */
+  --shadow-selected-edge: inset 3px 0 0 var(--color-primary); /* Connected drone row */
+  --shadow-selected-ring: inset 0 0 0 2px var(--color-primary); /* Selected pick */
+
+  /* Layout (z-index, breakpoints, sizes; size-N is N pixels) */
+  --z-map-ui: 5; /* Top bar and zoom */
+  --z-map-overlay: 6; /* HUD, PiP, drawer tab */
+  --z-drawbar: 8; /* Polygon draw bar */
+  --z-popover: 9; /* Annotation popover */
+  --z-drawer: 15;
+  --z-rail: 20;
+  --z-modal: 50;
+  --z-toast: 60;
+  --bp-tablet: 900px; /* Tablet portrait. Media queries can't read variables, so app.css repeats this value */
+  --bp-narrow: 1100px; /* Stepper labels hide below this width */
+  --bp-phone: 600px; /* Drawer goes full width */
+  --size-rail: 64px; /* App rail width (Figma) */
+  --size-drawer: clamp(340px, 40vw, 514px); /* Side drawer width (Figma: 514px) */
+  --size-2: 2px;
+  --size-2-5: 2.5px;
+  --size-3: 3px;
+  --size-4: 4px;
+  --size-5: 5px;
+  --size-6: 6px;
+  --size-7: 7px;
+  --size-8: 8px;
+  --size-10: 10px;
+  --size-12: 12px;
+  --size-14: 14px;
+  --size-16: 16px;
+  --size-18: 18px;
+  --size-20: 20px;
+  --size-22: 22px;
+  --size-24: 24px;
+  --size-28: 28px;
+  --size-30: 30px;
+  --size-32: 32px;
+  --size-36: 36px;
+  --size-40: 40px;
+  --size-44: 44px;
+  --size-48: 48px;
+  --size-56: 56px;
+  --size-60: 60px;
+  --size-64: 64px;
+  --size-72: 72px;
+  --size-76: 76px;
+  --size-84: 84px;
+  --size-88: 88px;
+  --size-92: 92px;
+  --size-96: 96px;
+  --size-100: 100px;
+  --size-120: 120px;
+  --size-140: 140px;
+  --size-150: 150px;
+  --size-200: 200px;
+  --size-210: 210px;
+  --size-220: 220px;
+  --size-240: 240px;
+  --size-317: 317px;
+  --size-320: 320px;
+  --size-420: 420px;
+  --size-560: 560px;
+  --size-600: 600px;
+  --size-640: 640px;
+  --size-980: 980px;
+  --size-1100: 1100px;
+
+  /* Motion */
+  --motion-fast: .15s; /* Fades, stagger */
+  --motion-base: .2s; /* Toasts, switches */
+  --motion-panel: .25s; /* Drawer and PiP resize */
+  --motion-stagger: .3s;
+  --motion-loop: 1s; /* Spinners and scan pulse */
+  --motion-loop-slow: 1.2s; /* Live dot */
+
+  /* Android reference sizes (for the native app; the web app doesn't use these) */
+  --size-android-touch-target: 48px; /* Web: size-40 (icon buttons) */
+  --size-android-button: 40px; /* Web: size-36 */
+  --size-android-input: 56px; /* Web: size-40 */
+  --size-android-chip: 32px; /* Web: size-24 */
+  --size-android-header: 64px; /* Web: size-48 */
+  --size-android-nav-item: 64px; /* Web: size-44 */
+  --size-android-icon: 24px; /* Web: size-20 */
+}
+
+/* phone */
+@media (max-width: 600px) {
+  :root {
+    --size-drawer: calc(100vw - var(--size-rail));
+  }
+}
+
+/* reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0s;
+    --motion-base: 0s;
+    --motion-panel: 0s;
+    --motion-stagger: 0s;
+    --motion-loop: 0s;
+    --motion-loop-slow: 0s;
+  }
+}

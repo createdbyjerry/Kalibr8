@@ -1,23 +1,33 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kalibr8 (K8)</title>
+  <meta name="description" content="Offline-first web app prototype for disaster-relief drone pilots: plan a UAV damage survey, review AI-flagged damage and queue reports.">
   <meta name="theme-color" content="#212121">
+  <meta property="og:title" content="Kalibr8 (K8)">
+  <meta property="og:description" content="Offline-first web app prototype for disaster-relief drone pilots: plan a UAV damage survey, review AI-flagged damage and queue reports.">
+  <meta property="og:image" content="https://createdbyjerry.github.io/kalibr8/docs/og-image.png">
+  <meta property="og:url" content="https://createdbyjerry.github.io/kalibr8/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="K8">
-  <title>Kalibr8 (K8) — UAV Damage Survey</title>
+  <link rel="icon" href="assets/images/k8-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="assets/k8-icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/icon-192.png">
-  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body>
   <div class="app">
     <nav class="rail" aria-label="Main">
-      <div class="logo" title="Kalibr8 (K8)"><img src="assets/k8-mark.svg" alt="Kalibr8" width="32" height="22"></div>
+      <div class="logo" title="Kalibr8 (K8)"><img src="assets/images/k8-mark.svg" alt="Kalibr8" width="32" height="22"></div>
       <div id="rail-nav" class="rail-nav"></div>
       <button id="btn-layers" class="rail-btn" title="Map layers" aria-label="Map layers"></button>
       <div class="grow"></div>
@@ -53,6 +63,7 @@
   <div id="modal-root"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="print-root"></div>
-  <script src="js/app.bundle.js" defer></script>
+  <!-- One bundled file (built from assets/js/main.js with `npm run build`) so the app also runs when index.html is opened straight from disk -->
+  <script src="assets/js/app.bundle.js" defer></script>
 </body>
 </html>
